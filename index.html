@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cross EnDxMath</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- ══════════════ MENU UTAMA ══════════════ -->
+  <div id="s-menu" class="screen on">
+    <div class="menu-grid-bg"></div>
+    <div class="menu-wrap">
+      <div class="menu-header">
+        <div class="logo"><span class="logo-cross">Cross</span><span class="logo-en">En</span><span class="logo-dx">Dx</span><span class="logo-math">Math</span></div>
+        <div class="logo-sub">Teka Teki Silang</div>
+        <div class="logo-tag">Pilih kategori permainan</div>
+      </div>
+      <div class="menu-btns">
+        <button class="mbtn" onclick="gotoGame('bi')">
+          <span class="mbtn-num">01</span>
+          <div class="mbtn-body">
+            <span class="mbtn-title">Bahasa Indonesia</span>
+            <span class="mbtn-desc">Sinonim &amp; Antonim</span>
+          </div>
+          <span class="mbtn-arrow">→</span>
+        </button>
+        <button class="mbtn" onclick="gotoGame('ma')">
+          <span class="mbtn-num">02</span>
+          <div class="mbtn-body">
+            <span class="mbtn-title">Matematika</span>
+            <span class="mbtn-desc">Hitung &amp; Logika</span>
+          </div>
+          <span class="mbtn-arrow">→</span>
+        </button>
+        <button class="mbtn" onclick="gotoGame('en')">
+          <span class="mbtn-num">03</span>
+          <div class="mbtn-body">
+            <span class="mbtn-title">English</span>
+            <span class="mbtn-desc">Synonyms &amp; Vocabulary</span>
+          </div>
+          <span class="mbtn-arrow">→</span>
+        </button>
+        <button class="mbtn" onclick="gotoGame('st')">
+          <span class="mbtn-num">04</span>
+          <div class="mbtn-body">
+            <span class="mbtn-title">Statistik Game</span>
+            <span class="mbtn-desc">Riwayat &amp; Skor</span>
+          </div>
+          <span class="mbtn-arrow">→</span>
+        </button>
+      </div>
+      <div class="menu-foot">RPL X &mdash; Projek Akhir</div>
+    </div>
+  </div>
+
+  <!-- ══════════════ BAHASA INDONESIA ══════════════ -->
+  <div id="s-bi" class="screen">
+    <div class="topbar">
+      <button class="tbk" onclick="goHome()">← Menu</button>
+      <div class="tb-title">Bahasa Indonesia</div>
+      <div class="tb-info">
+        <span>Skor: <b id="bi-score">100</b></span>
+        <span>Hint: <b id="bi-hint-left">3</b></span>
+      </div>
+    </div>
+    <div class="game-body">
+      <div class="side-panel" id="bi-side">
+        <div class="sec-head">Mendatar →</div>
+        <div id="bi-across-list"></div>
+        <div class="sec-head" style="margin-top:12px">Menurun ↓</div>
+        <div id="bi-down-list"></div>
+      </div>
+      <div class="main-panel">
+        <div id="bi-board" class="board"></div>
+        <div class="clue-bar" id="bi-cbar">Klik kotak untuk melihat soal</div>
+        <div class="btn-row">
+          <button class="btn-hint" onclick="biHint()">Petunjuk (−30 poin)</button>
+          <button class="btn-submit" onclick="biSubmit()">Periksa Jawaban</button>
+        </div>
+        <div class="keyboard" id="bi-kb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ ENGLISH ══════════════ -->
+  <div id="s-en" class="screen">
+    <div class="topbar">
+      <button class="tbk" onclick="goHome()">← Menu</button>
+      <div class="tb-title">English</div>
+      <div class="tb-info">
+        <span>Score: <b id="en-score">100</b></span>
+        <span>Hint: <b id="en-hint-left">3</b></span>
+      </div>
+    </div>
+    <div class="game-body">
+      <div class="side-panel" id="en-side">
+        <div class="sec-head">Across →</div>
+        <div id="en-across-list"></div>
+        <div class="sec-head" style="margin-top:12px">Down ↓</div>
+        <div id="en-down-list"></div>
+      </div>
+      <div class="main-panel">
+        <div id="en-board" class="board"></div>
+        <div class="clue-bar" id="en-cbar">Click a cell to see the clue</div>
+        <div class="btn-row">
+          <button class="btn-hint" onclick="enHint()">Hint (−30 pts)</button>
+          <button class="btn-submit" onclick="enSubmit()">Check Answers</button>
+        </div>
+        <div class="keyboard" id="en-kb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ MATEMATIKA ══════════════ -->
+  <div id="s-ma" class="screen">
+    <div class="topbar">
+      <button class="tbk" onclick="goHome()">← Menu</button>
+      <div class="tb-title">Matematika</div>
+      <div class="tb-info">
+        <span>Skor: <b id="ma-score">0</b></span>
+        <span>Timer: <b id="ma-timer">00:00</b></span>
+      </div>
+    </div>
+    <div class="game-body">
+      <div class="side-panel" id="ma-side">
+        <div class="sec-head">Tingkat</div>
+        <div class="lvl-wrap">
+          <button class="lvl-btn on" id="lv-easy"   onclick="setLvl('easy',this)">Easy</button>
+          <button class="lvl-btn"    id="lv-normal" onclick="setLvl('normal',this)">Normal</button>
+          <button class="lvl-btn"    id="lv-hard"   onclick="setLvl('hard',this)">Hard</button>
+        </div>
+        <button class="start-btn" onclick="startMath()">Mulai / Ulang</button>
+        <div style="margin-top:14px">
+          <div class="sec-head">Bank Angka</div>
+          <div class="num-bank" id="ma-bank"></div>
+        </div>
+        <!-- Hint hanya tampil saat game berjalan, skor dikurangi 30 -->
+        <button class="btn-hint" style="margin-top:10px;width:100%" onclick="maHint()">Petunjuk (−30)</button>
+        <div style="margin-top:12px">
+          <div class="sec-head">Soal Mendatar</div>
+          <div id="ma-across-list"></div>
+        </div>
+        <div style="margin-top:8px">
+          <div class="sec-head">Soal Menurun</div>
+          <div id="ma-down-list"></div>
+        </div>
+      </div>
+      <div class="main-panel">
+        <div id="ma-board" class="board"></div>
+        <div class="clue-bar" id="ma-cbar">Pilih tingkat &amp; tekan Mulai</div>
+        <div class="btn-row">
+          <button class="btn-undo" onclick="maUndo()">↩ Batalkan</button>
+          <button class="btn-submit" onclick="maSubmit()">Periksa Jawaban</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ STATISTIK (terpisah per sub-game) ══════════════ -->
+  <div id="s-st" class="screen">
+    <div class="topbar">
+      <button class="tbk" onclick="goHome()">← Menu</button>
+      <div class="tb-title">Statistik</div>
+      <button class="tbk" onclick="clearStats()" style="margin-left:auto;color:#f85149">Hapus Semua</button>
+    </div>
+    <div class="stats-wrap">
+      <!-- Tab selector -->
+      <div class="st-tabs">
+        <button class="st-tab on" onclick="showStTab('bi',this)">Bahasa Indonesia</button>
+        <button class="st-tab"    onclick="showStTab('ma',this)">Matematika</button>
+        <button class="st-tab"    onclick="showStTab('en',this)">English</button>
+        <button class="st-tab"    onclick="showStTab('all',this)">Semua</button>
+      </div>
+
+      <!-- BI TAB -->
+      <div class="st-pane" id="stp-bi">
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-lbl">Total Sesi BI</div><div class="stat-val" id="st-bi-sess">0</div></div>
+          <div class="stat-card"><div class="stat-lbl">Skor Terbaik</div><div class="stat-val" id="st-bi-best">0</div></div>
+          <div class="stat-card"><div class="stat-lbl">Total Hint BI</div><div class="stat-val" id="st-bi-hint">0</div></div>
+          <div class="stat-card"><div class="stat-lbl">Waktu Total</div><div class="stat-val" id="st-bi-time">0m</div></div>
+        </div>
+        <div class="sec-head" style="margin-bottom:8px">Riwayat Sesi — BI</div>
+        <div class="hist-list" id="st-bi-hist"></div>
+      </div>
+
+      <!-- MA TAB -->
+      <div class="st-pane hidden" id="stp-ma">
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-lbl">Total Sesi MA</div><div class="stat-val" id="st-ma-sess">0</div></div>
+          <div class="stat-card"><div class="stat-lbl">Skor Terbaik</div><div class="stat-val" id="st-ma-best">0</div></div>
+          <div class="stat-card"><div class="stat-lbl">Waktu Terbaik</div><div class="stat-val" id="st-ma-time">--</div></div>
+          <div class="stat-card"><div class="stat-lbl">Total Hint MA</div><div class="stat-val" id="st-ma-hint">0</div></div>
+        </div>
+        <div class="sec-head" style="margin-bottom:8px">Riwayat Sesi — Matematika</div>
+        <div class="hist-list" id="st-ma-hist"></div>
+      </div>
+
+      <!-- EN TAB -->
+      <div class="st-pane hidden" id="stp-en">
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-lbl">Total Sesi EN</div><div class="stat-val" id="st-en-sess">0</div></div>
+          <div class="stat-card"><div class="stat-lbl">Best Score</div><div class="stat-val" id="st-en-best">0</div></div>
+          <div class="stat-card"><div class="stat-lbl">Total Hint EN</div><div class="stat-val" id="st-en-hint">0</div></div>
+          <div class="stat-card"><div class="stat-lbl">Waktu Total</div><div class="stat-val" id="st-en-time">0m</div></div>
+        </div>
+        <div class="sec-head" style="margin-bottom:8px">Riwayat Sesi — English</div>
+        <div class="hist-list" id="st-en-hist"></div>
+      </div>
+
+      <!-- ALL TAB -->
+      <div class="st-pane hidden" id="stp-all">
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-lbl">Total Sesi</div><div class="stat-val" id="st-all-sess">0</div></div>
+          <div class="stat-card"><div class="stat-lbl">Total Hint</div><div class="stat-val" id="st-all-hint">0</div></div>
+          <div class="stat-card"><div class="stat-lbl">Total Waktu</div><div class="stat-val" id="st-all-time">0m</div></div>
+        </div>
+        <div class="sec-head" style="margin-bottom:8px">Semua Riwayat Sesi</div>
+        <div class="hist-list" id="st-all-hist"></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- #app -->
+
+<!-- ══════════════ WIN OVERLAY ══════════════ -->
+<div class="overlay" id="win-overlay">
+  <div class="ov-box">
+    <h2>SELESAI!</h2>
+    <p>Semua jawaban benar!</p>
+    <div class="ov-score" id="win-score">0</div>
+    <p id="win-detail">—</p>
+    <div id="win-ratio" style="margin:8px 0;font-size:12px;color:var(--text2);line-height:1.7"></div>
+    <button class="ov-btn" id="win-again-btn">Main Lagi</button>
+    <button class="ov-btn" onclick="closeWin();goHome()">Menu Utama</button>
+  </div>
+</div>
+
+<!-- ══════════════ HINT OVERLAY (saat jawaban salah) ══════════════ -->
+<div class="overlay" id="wrong-overlay">
+  <div class="ov-box">
+    <h2 style="color:var(--accent3)">Ada Jawaban Salah</h2>
+    <p id="wrong-detail">Beberapa sel masih salah atau kosong.</p>
+    <p style="font-size:11px;color:var(--text2);margin-top:4px">Gunakan hint untuk membantu mengisi sel yang salah?</p>
+    <div style="display:flex;gap:8px;justify-content:center;margin-top:4px">
+      <button class="ov-btn" id="wrong-hint-btn" style="background:rgba(227,179,65,0.12);border-color:rgba(227,179,65,0.4);color:var(--accent5)">Pakai Hint</button>
+      <button class="ov-btn" onclick="closeWrongOverlay()">Coba Lagi</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
